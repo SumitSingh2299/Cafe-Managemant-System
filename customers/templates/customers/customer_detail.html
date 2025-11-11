@@ -1,0 +1,20 @@
+{% extends 'menu/base.html' %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        Customer Details
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">{{ customer.name }}</h5>
+        <p class="card-text"><strong>Email:</strong> {{ customer.email }}</p>
+        <p class="card-text"><strong>Phone:</strong> {{ customer.phone_number }}</p>
+        <p class="card-text"><strong>Member Since:</strong> {{ customer.created_at|date:"N j, Y" }}</p>
+    </div>
+    <div class="card-footer">
+        <a href="{% url 'customers:customer_update' customer.pk %}" class="btn btn-primary">Edit</a>
+        <a href="{% url 'customers:customer_delete' customer.pk %}" class="btn btn-danger">Delete</a>
+        <a href="{% url 'customers:customer_list' %}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}

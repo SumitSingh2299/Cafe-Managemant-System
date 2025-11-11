@@ -1,0 +1,67 @@
+{% extends 'menu/base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/reports.css' %}">
+<div class="reports-container">
+<h1 class="mb-4">Sales Reports</h1>
+
+<form method="get" class="mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label for="startDate" class="form-label">Start Date:</label>
+            <input type="date" class="form-control" id="startDate" name="start_date" value="{{ start_date|default:'' }}">
+        </div>
+        <div class="col-md-4">
+            <label for="endDate" class="form-label">End Date:</label>
+            <input type="date" class="form-control" id="endDate" name="end_date" value="{{ end_date|default:'' }}">
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary w-100">Apply Filter</button>
+        </div>
+        {% if start_date or end_date %}
+            <div class="col-md-12">
+                <a href="{% url 'orders:reports' %}" class="btn btn-outline-secondary w-100">Clear Filter</a>
+            </div>
+        {% endif %}
+    </div>
+</form>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-center mb-3">
+            <div class="card-header">Total Orders</div>
+            <div class="card-body">
+                <h3 class="card-title">{{ total_orders }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center mb-3">
+            <div class="card-header">Total Revenue (Completed Orders)</div>
+            <div class="card-body">
+                <h3 class="card-title">${{ total_revenue|floatformat:2 }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header text-center">Top 5 Selling Items</div>
+            <ul class="list-group list-group-flush">
+                {% for item in top_selling_items %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ item.menu_item__name }}
+                        <span class="badge bg-primary rounded-pill">{{ item.total_quantity }} sold</span>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item">No sales data available.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+<a href="{% url 'orders:order_list' %}" class="btn btn-secondary mt-3">Back to Orders</a>
+</div>
+<script src="{% static 'js/reports.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,31 @@
+.navbar {
+    background-color: #343a40 !important;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+
+.navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #fff !important;
+}
+
+.nav-link {
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+    font-size: 1.1rem;
+    color: #fff !important;
+    margin: 0 1rem;
+    transition: color .2s ease-in-out;
+}
+
+.nav-link:hover {
+    color: #f8f9fa !important;
+}
+
+.navbar-nav.mx-auto {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}

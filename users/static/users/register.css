@@ -1,0 +1,132 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body.register-page {
+  /* background-color: #A7D9D1; /* Reverted to solid color */
+  background-image: url('/static/images/register_background.jpg'); /* Reference your register background image here */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the form */
+  font-family: 'Lato', sans-serif;
+  color: #333;
+  filter: none; /* Remove desaturation/brightness filter */
+}
+
+.register-form-on-notebook {
+  position: absolute; /* Position relative to body */
+  top: 50%;
+  left: 20%; /* Move to the left */
+  transform: translate(-50%, -50%); /* Center horizontally and vertically */
+  width: 100%;
+  max-width: 300px; /* Minimized width */
+  height: auto;
+  padding: 25px; /* Minimized padding */
+  background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent dark background */
+  border-radius: 10px; /* Softer, modern corners */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5); /* More pronounced shadow */
+  text-align: center;
+}
+
+.register-page .register-text {
+    color: #fff; /* White text for readability */
+    font-size: 1.8rem; /* Slightly smaller for minimized box */
+    font-weight: 700;
+    margin-bottom: 15px; /* Adjusted margin */
+    display: block;
+    text-align: center;
+}
+
+.register-page .form-label {
+    color: #eee; /* Lighter white for labels */
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 5px; /* Snug fit above input */
+    display: block;
+    text-align: left;
+}
+
+.register-page .form-control {
+  background-color: rgba(255, 255, 255, 0.1); /* Very subtle transparent input */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Light border */
+  border-radius: 5px;
+  padding: 10px 12px; /* Minimized padding */
+  margin-bottom: 15px; /* Adjusted margin */
+  font-size: 0.9rem;
+  color: #fff; /* White text in input */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  width: calc(100% - 24px); /* Adjusted width for padding */
+}
+
+.register-page .form-control::placeholder {
+  color: #bbb;
+}
+
+.register-page .form-control:focus {
+  border-color: #fff;
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.register-page .btn-primary {
+  background-color: #6f4e37; /* Keep original button color */
+  border-color: #6f4e37;
+  color: #fff;
+  font-size: 1rem; /* Minimized button text */
+  padding: 8px 15px; /* Minimized padding */
+  border-radius: 5px;
+  width: auto; /* Allow button to shrink */
+  display: inline-block; /* Allow button to shrink */
+  margin-top: 15px; /* Adjusted margin */
+  transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.register-page .btn-primary:hover {
+  background-color: #5a3f2d;
+  border-color: #5a3f2d;
+  transform: translateY(-1px); /* Slightly less pronounced hover effect */
+}
+
+.register-page .btn-primary:active {
+  transform: translateY(0);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.register-link {
+    color: #6f4e37; /* Match button color */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.register-link:hover {
+    text-decoration: underline;
+}
+
+/* Hide the main navbar from base.html on the register page */
+body.register-page .navbar {
+    display: none;
+}
+
+.register-login-option {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 9999; /* Very high z-index to ensure visibility */
+    background-color: #FF0000; /* Bright red background for high contrast */
+    color: #FFFFFF; /* White text */
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s ease;
+}
+
+.register-login-option:hover {
+    background-color: #CC0000;
+}

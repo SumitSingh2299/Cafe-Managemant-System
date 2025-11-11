@@ -1,0 +1,100 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body.login-page {
+  background-image: url('https://images.pexels.com/photos/33958547/pexels-photo-33958547.jpeg'); /* New background image */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the form */
+  font-family: 'Lato', sans-serif;
+  color: #333;
+  filter: none; /* Remove desaturation/brightness filter */
+}
+
+.login-form-on-notebook {
+  position: absolute; /* Position relative to body */
+  top: 50%; /* Moved further down */
+  left: 40%; /* Moved slightly more to the left */
+  transform: translate(-50%, -50%); /* Adjust for exact centering */
+  width: 100%;
+  max-width: 350px; /* Keep width */
+  height: auto; /* Allow height to adjust */
+  padding: 25px; /* Increased padding to make it longer */
+  background-color: rgba(255, 255, 255, 0.05); /* Very subtle transparent background for readability */
+  border-radius: 0; /* Sharp rectangular shape */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3); /* Subtle shadow */
+  text-align: center; /* Center content within the form */
+}
+
+.login-page .login-text {
+    color: #333; /* Dark text for readability on light notebook */
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: block;
+    text-align: center;
+}
+
+.login-page .form-label {
+    color: #fff; /* White color for labels */
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+    text-align: left; /* Align labels to the left */
+}
+
+.login-page .form-control {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 8px 10px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  color: #333;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  width: calc(100% - 20px);
+}
+
+.login-page .form-control::placeholder {
+  color: #aaa;
+}
+
+.login-page .form-control:focus {
+  border-color: #888;
+  box-shadow: 0 0 0 0.1rem rgba(136, 136, 136, 0.1);
+  background-color: #fff;
+}
+
+.login-page .btn-primary {
+  background-color: #6f4e37;
+  border-color: #6f4e37;
+  color: #fff;
+  font-size: 1.1rem; /* Original font size */
+  padding: 10px; /* Original padding */
+  border-radius: 5px;
+  width: 100%;
+  margin-top: 10px;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.login-page .btn-primary:hover {
+  background-color: #5a3f2d;
+  border-color: #5a3f2d;
+  transform: translateY(-1px);
+}
+
+.login-page .btn-primary:active {
+  transform: translateY(0);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Hide the main navbar on the login page */
+.login-page .navbar {
+  display: none;
+}

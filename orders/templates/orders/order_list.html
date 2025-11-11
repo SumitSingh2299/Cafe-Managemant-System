@@ -1,0 +1,118 @@
+{% extends 'menu/base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/orders.css' %}">
+<div class="orders-container">
+    <div class="row">
+    <div class="col-md-6">
+        <h1 class="mb-4">Orders</h1>
+
+        <form method="get" class="mb-4">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label for="statusFilter" class="form-label">Filter by Status:</label>
+                    <select class="form-select" id="statusFilter" name="status" onchange="this.form.submit()">
+                        <option value="">All</option>
+                        <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>Pending</option>
+                        <option value="completed" {% if status_filter == 'completed' %}selected{% endif %}>Completed</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="customerFilter" class="form-label">Filter by Customer:</label>
+                    <select class="form-select" id="customerFilter" name="customer_filter" onchange="this.form.submit()">
+                        <option value="">All Customers</option>
+                        {% for customer in customers %}
+                            <option value="{{ customer.pk }}" {% if customer_filter_id|stringformat:"s" == customer.pk|stringformat:"s" %}selected{% endif %}>{{ customer.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="startDate" class="form-label">Start Date:</label>
+                    <input type="date" class="form-control" id="startDate" name="start_date" value="{{ start_date|default:'' }}" onchange="this.form.submit()">
+                </div>
+                <div class="col-md-4">
+                    <label for="endDate" class="form-label">End Date:</label>
+                    <input type="date" class="form-control" id="endDate" name="end_date" value="{{ end_date|default:'' }}" onchange="this.form.submit()">
+                </div>
+                <div class="col-md-4">
+                    <label for="sortBy" class="form-label">Sort By:</label>
+                    <select class="form-select" id="sortBy" name="sort_by" onchange="this.form.submit()">
+                        <option value="-created_at" {% if sort_by == '-created_at' %}selected{% endif %}>Newest First</option>
+                        <option value="created_at" {% if sort_by == 'created_at' %}selected{% endif %}>Oldest First</option>
+                        <option value="-total_price" {% if sort_by == '-total_price' %}selected{% endif %}>Total Price (High to Low)</option>
+                        <option value="total_price" {% if sort_by == 'total_price' %}selected{% endif %}>Total Price (Low to High)</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    {% if status_filter or customer_filter_id or start_date or end_date or sort_by != '-created_at' %}
+                        <a href="{% url 'orders:order_list' %}" class="btn btn-outline-secondary w-100">Clear Filters/Sort</a>
+                    {% endif %}
+                </div>
+            </div>
+        </form>
+
+        <div class="list-group mb-4">
+            {% for order in orders %}
+                <a href="{% url 'orders:order_detail' order.id %}" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">Order #{{ order.id }}</h5>
+                        <small>{{ order.created_at|date:"N j, Y, P" }}</small>
+                    </div>
+                    <p class="mb-1">Items: {% for item in order.items.all %}{{ item.menu_item.name }} (x{{ item.quantity }}){% if not forloop.last %}, {% endif %}{% empty %}No items{% endfor %}</p>
+                    <p class="mb-1">Total: ${{ order.total_price }}</p>
+                    <small>Status: {% if order.is_completed %}Completed{% else %}Pending{% endif %}</small>
+                </a>
+            {% empty %}
+                <p class="text-center">No orders yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <h1 class="mb-4">Create New Order</h1>
+
+        <div class="mb-3">
+            <label for="customerSelect" class="form-label">Select Customer (Optional):</label>
+            <select class="form-select" id="customerSelect" name="customer">
+                <option value="">-- No Customer --</option>
+                {% for customer in customers %}
+                    <option value="{{ customer.pk }}">{{ customer.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <form method="get" class="mb-4">
+            <div class="input-group">
+                <input type="text" name="q" class="form-control" placeholder="Search menu items..." value="{{ query|default:'' }}">
+                <button class="btn btn-outline-secondary" type="submit">Search</button>
+                {% if query %}
+                    <a href="{% url 'orders:order_list' %}" class="btn btn-outline-danger">Clear</a>
+                {% endif %}
+            </div>
+        </form>
+
+        <form method="post" action="{% url 'orders:order_list' %}">
+            {% csrf_token %}
+            <div class="list-group mb-4">
+                {% for item in menu_items %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            {{ item.name }} - ${{ item.price }}
+                        </div>
+                        <div class="input-group w-auto">
+                            <input type="hidden" name="item_id_{{ item.id }}" value="{{ item.id }}">
+                            <input type="number" name="quantity_{{ item.id }}" class="form-control form-control-sm text-center" value="0" min="0" style="width: 60px;">
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-center">No menu items found.</p>
+                {% endfor %}
+            </div>
+            <button type="submit" class="btn btn-primary">Place Order</button>
+        </form>
+    </div>
+    </div>
+</div>
+<script src="{% static 'js/orders.js' %}"></script>
+{% endblock %}

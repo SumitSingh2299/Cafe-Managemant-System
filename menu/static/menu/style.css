@@ -1,0 +1,131 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body.login-page {
+  /* background-color: #D4C4B4; /* Solid background color for login page */
+  background-image: url('/static/images/login_background.jpg'); /* Reference your login background image here */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the form */
+  font-family: 'Lato', sans-serif;
+  color: #333;
+  filter: none; /* Remove desaturation/brightness filter */
+}
+
+.login-form-on-notebook {
+  position: absolute; /* Position relative to body */
+  top: 50%;
+  left: 20%; /* Slightly moved to the right */
+  transform: translate(-50%, -50%); /* Center horizontally and vertically */
+  width: 100%;
+  max-width: 300px; /* Minimized width */
+  height: auto;
+  padding: 25px; /* Minimized padding */
+  background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent dark background */
+  border-radius: 10px; /* Softer, modern corners */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5); /* More pronounced shadow */
+  text-align: center;
+}
+
+.login-page .login-text {
+    color: #fff; /* White text for readability */
+    font-size: 1.8rem; /* Slightly smaller for minimized box */
+    font-weight: 700;
+    margin-bottom: 15px; /* Adjusted margin */
+    display: block;
+    text-align: center;
+}
+
+.login-page .form-label {
+    color: #eee; /* Lighter white for labels */
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 5px; /* Snug fit above input */
+    display: block;
+    text-align: left;
+}
+
+.login-page .form-control {
+  background-color: rgba(255, 255, 255, 0.1); /* Very subtle transparent input */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Light border */
+  border-radius: 5px;
+  padding: 10px 12px; /* Minimized padding */
+  margin-bottom: 15px; /* Adjusted margin */
+  font-size: 0.9rem;
+  color: #fff; /* White text in input */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  width: calc(100% - 24px); /* Adjusted width for padding */
+}
+
+.login-page .form-control::placeholder {
+  color: #bbb;
+}
+
+.login-page .form-control:focus {
+  border-color: #fff;
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.login-page .btn-primary {
+  background-color: #6f4e37; /* Keep original button color */
+  border-color: #6f4e37;
+  color: #fff;
+  font-size: 1rem; /* Minimized button text */
+  padding: 8px 15px; /* Minimized padding */
+  border-radius: 5px;
+  width: auto; /* Allow button to shrink */
+  display: inline-block; /* Allow button to shrink */
+  margin-top: 15px; /* Adjusted margin */
+  transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.login-page .btn-primary:hover {
+  background-color: #5a3f2d;
+  border-color: #5a3f2d;
+  transform: translateY(-1px); /* Slightly less pronounced hover effect */
+}
+
+.login-page .btn-primary:active {
+  transform: translateY(0);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Hide the main navbar on the login page */
+.login-page .navbar {
+  display: none;
+}
+
+.register-link:hover {
+    text-decoration: underline;
+}
+
+.register-logo-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1000; /* Ensure it's above other elements */
+}
+
+.register-logo {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: rgba(0, 0, 0, 0.4) !important; /* Darker subtle background */
+    color: #fff !important; /* White text */
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle border */
+}
+
+.register-logo:hover {
+    background-color: rgba(0, 0, 0, 0.6) !important;
+    color: #f0f0f0 !important;
+}

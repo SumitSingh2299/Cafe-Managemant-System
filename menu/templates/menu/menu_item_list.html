@@ -1,0 +1,42 @@
+{% extends 'menu/base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/menu.css' %}">
+<div class="menu-container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Menu</h1>
+    <a href="{% url 'menu:menu_item_create' %}" class="btn btn-primary">Add New Item</a>
+</div>
+
+    <form class="mb-4" id="menu-search-form">
+        <div class="input-group">
+            <input type="text" name="q" id="menu-search-input" class="form-control" placeholder="Search for items..." value="{{ query|default:'' }}">
+            <button class="btn btn-outline-secondary" type="button">Search</button>
+        </div>
+    </form>
+
+    <div class="list-group" id="menu-items-list">    {% for item in items %}
+        <div class="list-group-item flex-column align-items-start">
+            <form method="post" action="{% url 'menu:menu_item_update' item.id %}" class="mb-2">
+                {% csrf_token %}
+                <div class="d-flex w-100 justify-content-between align-items-center">
+                    <input type="text" name="name" value="{{ item.name }}" class="form-control form-control-sm me-2" style="width: 30%;">
+                    <input type="number" name="price" value="{{ item.price }}" step="0.01" class="form-control form-control-sm me-2" style="width: 15%;">
+                    <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                    <form method="post" action="{% url 'menu:menu_item_delete' item.id %}" class="d-inline ms-2">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </div>
+                <textarea name="description" class="form-control form-control-sm mt-2" rows="2">{{ item.description }}</textarea>
+            </form>
+        </div>
+            {% empty %}
+                <p class="text-center">No menu items yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+    <script src="{% static 'js/menu.js' %}"></script>
+    {% endblock %}
+
